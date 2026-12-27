@@ -18,14 +18,16 @@ def events(syncthing_client):
 
 
 @pytest.mark.asyncio
-async def test_listen_happy(events, aioresponses):
+async def test_listen_happy(events, mock_server):
     """Test happy path."""
-    aioresponses.get(
-        "http://127.0.0.1:8384/rest/events?since=0",
+    mock_server.get(
+        "/rest/events",
+        params={"since": "0"},
         payload=[{"id": 123}],
     )
-    aioresponses.get(
-        "http://127.0.0.1:8384/rest/events?since=123",
+    mock_server.get(
+        "/rest/events",
+        params={"since": "123"},
         payload=[{"id": 124}],
     )
     async for event in events.listen():

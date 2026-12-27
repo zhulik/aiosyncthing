@@ -1,30 +1,28 @@
-lint: black isort pylint flake8
-
 format:
-	pipenv run black .
-	pipenv run isort .
+	uv run --no-sync black .
+	uv run --no-sync isort .
 
 black:
-	pipenv run black --check .
+	uv run --no-sync black --check .
 
 isort:
-	pipenv run isort --check .
+	uv run --no-sync isort --check .
 
 flake8:
-	pipenv run flake8 aiosyncthing
+	uv run --no-sync flake8 aiosyncthing
 
 pylint:
-	pipenv run pylint aiosyncthing
+	uv run --no-sync pylint aiosyncthing
 
 lint: pylint flake8 isort black
 
 test:
-	pipenv run pytest
+	uv run --no-sync pytest
 
 check: lint test
 
 dist:
-	pipenv run python setup.py sdist bdist_wheel
-	pipenv run twine check dist/*
+	rm -rf dist
+	uv build
 
-.PHONY: black isort flake8 pylint lint format dist lint check
+.PHONY: black isort flake8 pylint lint format dist check test

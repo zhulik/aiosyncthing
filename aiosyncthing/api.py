@@ -56,9 +56,10 @@ class API:
 
     async def raw_request(self, uri, params=None, data=None, method="GET"):
         """Perform request."""
+        base_url = self._url if self._url.path.endswith("/") else self._url.with_path(f"{self._url.path}/")
         async with self._session.request(
             method,
-            self._url.join(URL(uri)).update_query(params),
+            base_url.join(URL(uri)).update_query(params),
             json=data,
             headers={
                 "Accept": "application/json",

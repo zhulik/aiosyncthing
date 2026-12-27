@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aiosyncthing"
-version = "0.7.1"
+version = "0.8.0"
 description = "Asynchronous Python client for the Syncthing REST API"
 readme = "README.md"
 license = "MIT"

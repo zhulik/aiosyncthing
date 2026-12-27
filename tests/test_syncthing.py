@@ -6,9 +6,11 @@ from expects import be_a, equal, expect
 import aiosyncthing
 
 
-def test_url(syncthing_client):
+@pytest.mark.asyncio
+async def test_url():
     """Test."""
-    expect(syncthing_client.url).to(equal("http://127.0.0.1:8384"))
+    async with aiosyncthing.Syncthing("token") as client:
+        expect(client.url).to(equal("http://127.0.0.1:8384"))
 
 
 def test_database(syncthing_client):
